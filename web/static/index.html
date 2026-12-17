@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WA Working with Children Check — Voice Assistant</title>
+  <meta
+    name="description"
+    content="Real-time AI voice assistant powered by LiveKit Agents and Qdrant RAG for Western Australia's Working with Children Check resources."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/livekit-client@2/dist/livekit-client.umd.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <span class="brand-eyebrow">Western Australia · Department of Communities Resources</span>
+        <h1 class="brand-title">Working with Children Check Voice Assistant</h1>
+      </div>
+      <div class="header-actions">
+        <div id="connection-status" class="status-indicator" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="connection-label">Ready to connect</span>
+        </div>
+        <a
+          class="official-link"
+          href="https://www.wa.gov.au/government/document-collections/working-children-check-resources"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Official WA.gov.au Resources ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Column: Live Voice & Chat Session -->
+    <section class="panel" aria-label="Voice Assistant Session">
+      <div class="panel-header">
+        <h2 class="panel-title">Live Voice &amp; Chat Session</h2>
+        <span id="index-meta" class="panel-meta">Loading index status…</span>
+      </div>
+
+      <div class="voice-stage">
+        <div id="voice-orb" class="orb-wrap" aria-hidden="true">
+          <div class="orb-ring"></div>
+          <div class="orb-core">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+            </svg>
+          </div>
+        </div>
+
+        <p id="voice-status-text" class="voice-status-text">Press "Start Voice Call" to speak with the WA WWC Assistant</p>
+        <p id="voice-subtext" class="voice-subtext">
+          Powered by LiveKit Cloud Inference (STT, LLM, TTS, Turn Detection) grounded in official WA WWC Check PDFs and forms.
+        </p>
+
+        <div class="controls-row">
+          <button id="connect-btn" type="button" class="btn btn-primary">
+            Start Voice Call
+          </button>
+          <button id="disconnect-btn" type="button" class="btn btn-danger" hidden>
+            End Call
+          </button>
+          <button id="mute-btn" type="button" class="btn btn-secondary" disabled>
+            Mute Mic
+          </button>
+        </div>
+      </div>
+
+      <div class="prompts-strip">
+        <p class="prompts-label">Try asking (click to send when connected, or run instant RAG lookup)</p>
+        <div class="prompt-chips">
+          <button type="button" class="prompt-chip" data-prompt="Do I need a WWC Check as a parent volunteer at my child's football club?">
+            Parent volunteer at football club?
+          </button>
+          <button type="button" class="prompt-chip" data-prompt="Does the parent volunteer exemption cover an overnight school camp?">
+            Overnight school camp exemption?
+          </button>
+          <button type="button" class="prompt-chip" data-prompt="How do I set up multi-factor authentication on an existing WWC account?">
+            Set up MFA on existing account
+          </button>
+          <button type="button" class="prompt-chip" data-prompt="Which form do I use to update my contact details or change of name?">
+            Forms to update details (APP04/APP05)
+          </button>
+          <button type="button" class="prompt-chip" data-prompt="I want to speak to a human officer at the WWC Screening Unit.">
+            Escalate to WWC Screening Unit
+          </button>
+        </div>
+      </div>
+
+      <div id="transcript-box" class="transcript-box" aria-live="polite">
+        <p class="empty-state">
+          Your live voice transcript and assistant replies will appear here once connected.
+          You can also type a message below during an active session.
+        </p>
+      </div>
+
+      <form id="chat-form" class="chat-composer">
+        <input
+          id="chat-input"
+          type="text"
+          class="text-input"
+          placeholder="Connect first to send text messages to the live agent…"
+          disabled
+          autocomplete="off"
+        />
+        <button id="chat-send-btn" type="submit" class="btn btn-primary" disabled>
+          Send
+        </button>
+      </form>
+    </section>
+
+    <!-- Right Column: Live Citations, RAG Search, and Catalog -->
+    <aside class="panel" aria-label="Cited Sources and Resource Explorer">
+      <div class="panel-header">
+        <h2 class="panel-title">Official Sources &amp; Explorer</h2>
+        <span id="catalog-meta" class="panel-meta">62 WA WWC resources</span>
+      </div>
+
+      <div class="tabs-bar" role="tablist">
+        <button id="tab-citations" type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="citations-pane">
+          Cited in Call
+        </button>
+        <button id="tab-search" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="search-pane">
+          Instant RAG Search
+        </button>
+        <button id="tab-catalog" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="catalog-pane">
+          All Resources
+        </button>
+      </div>
+
+      <div id="citations-pane" class="tab-pane active" role="tabpanel">
+        <div id="escalation-slot"></div>
+        <div id="citations-list" class="card-stack">
+          <p class="empty-state">
+            When the assistant searches WA WWC factsheets, checks eligibility, or finds forms,
+            clickable official WA.gov.au document links appear here in real time.
+          </p>
+        </div>
+      </div>
+
+      <div id="search-pane" class="tab-pane" role="tabpanel">
+        <form id="rag-search-form" class="search-form">
+          <input
+            id="rag-search-input"
+            type="search"
+            class="text-input"
+            placeholder="Search indexed factsheets (e.g. parent volunteer, overnight camp, MFA)…"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+        <div id="rag-results" class="card-stack">
+          <p class="empty-state">
+            Run a semantic search across the 45 indexed WA WWC Check PDF and DOCX documents stored in Qdrant.
+          </p>
+        </div>
+      </div>
+
+      <div id="catalog-pane" class="tab-pane" role="tabpanel">
+        <div class="search-form">
+          <input
+            id="catalog-filter"
+            type="search"
+            class="text-input"
+            placeholder="Filter catalog by code (APP04, CAT12, CRW03, ORG05) or topic…"
+          />
+        </div>
+        <div id="catalog-list" class="card-stack"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="contact-bar">
+      <div>
+        <strong>WWC Screening Unit (WA):</strong> Phone <strong>1800 883 979</strong> ·
+        Email <a href="mailto:checkquery@communities.wa.gov.au">checkquery@communities.wa.gov.au</a>
+      </div>
+      <div>
+        <strong>Hours:</strong> 9:30 am – 3:30 pm AWST (Mon–Fri) ·
+        <strong>TIS National:</strong> 131 450 · <strong>NRS:</strong> 133 677
+      </div>
+    </div>
+    <p class="disclaimer-note">
+      Disclaimer: This AI voice assistant provides general information grounded in official Western Australia
+      Working with Children Check resources under the <em>Working with Children (Screening) Act 2004</em>.
+      It is not legal or professional advice. For individual circumstances or formal screening queries,
+      contact the WA WWC Screening Unit directly.
+    </p>
+  </footer>
+
+  <!-- Hidden container for remote LiveKit agent audio elements -->
+  <div id="audio-container" hidden></div>
+</body>
+</html>

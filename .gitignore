@@ -1,0 +1,10 @@
+# Keep .env tracked for this demo repo as requested (rotate LiveKit secret after demo!)
+.venv/
+__pycache__/
+*.pyc
+data/qdrant/
+data/qdrant.read.lock
+data/docs/
+data/escalations.jsonl
+.pytest_cache/
+*.egg-info/
