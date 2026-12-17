@@ -6,4 +6,5 @@ data/qdrant/
 data/docs/
 data/escalations.jsonl
 .firebaserc
+public/
 .pytest_cache/

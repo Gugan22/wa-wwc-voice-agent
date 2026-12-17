@@ -1,12 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "mkdir -p public/static && cp web/static/index.html public/index.html && cp web/static/styles.css web/static/app.js public/static/",
+  "outputDirectory": "public",
   "functions": {
     "api/*.js": {
       "includeFiles": "{.env,web/static/data/**}"
     }
-  },
-  "rewrites": [
-    { "source": "/", "destination": "/web/static/index.html" },
-    { "source": "/static/:path*", "destination": "/web/static/:path*" }
-  ]
+  }
 }

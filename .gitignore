@@ -7,5 +7,6 @@ data/qdrant.read.lock
 data/docs/
 data/escalations.jsonl
 .firebaserc
+public/
 .pytest_cache/
 *.egg-info/
