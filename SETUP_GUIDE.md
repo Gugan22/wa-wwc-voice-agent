@@ -38,11 +38,9 @@ Close and reopen Terminal / PowerShell after installation finishes.
 Run these two commands in Terminal / PowerShell:
 
 ```bash
-git clone <YOUR_GITHUB_REPO_URL>
+git clone https://github.com/Gugan22/wa-wwc-voice-agent.git
 cd wa-wwc-voice-agent
 ```
-
-*(Replace `<YOUR_GITHUB_REPO_URL>` with the URL of this GitHub repository.)*
 
 ---
 
