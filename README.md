@@ -2,8 +2,16 @@
 
 A real-time AI voice assistant built with **LiveKit Agents**, **LiveKit Cloud Inference** (STT, LLM, TTS, and Turn Detection), **FastEmbed + Qdrant RAG**, and a **FastAPI + WebRTC Web UI**, grounded in official Western Australia [Working with Children (WWC) Check Resources](https://www.wa.gov.au/government/document-collections/working-children-check-resources).
 
-- **New here / non-technical?** Start with the step-by-step **[Setup & Startup Guide (`SETUP_GUIDE.md`)](./SETUP_GUIDE.md)** (includes one-command `run_demo.sh` / `run_demo.bat` launchers).
+- **New here / non-technical?** Start with the step-by-step **[Setup & Startup Guide (`SETUP_GUIDE.md`)](./SETUP_GUIDE.md)** (includes one-command `run_demo.sh` / `run_demo.bat` launchers and free 1-click cloud hosting).
 - **Running a live demo?** Follow the **[Demo Guide & Example Conversations (`DEMO_GUIDE.md`)](./DEMO_GUIDE.md)**.
+
+## Free Public Hosting (No Credit Card Required)
+
+| Platform | What It Runs | 1-Click Deploy |
+|---|---|---|
+| **Render (Free Docker)** | **All-in-one**: Web UI + Token API + LiveKit Voice Worker + Qdrant RAG | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Gugan22/wa-wwc-voice-agent) |
+| **Vercel (Free Hobby)** | **Web UI + Token API + Instant Search** *(pair with running voice worker)* | [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FGugan22%2Fwa-wwc-voice-agent) |
+| **Hugging Face Spaces (Free 16 GB RAM)** | **All-in-one**: Web UI + Token API + LiveKit Voice Worker + Qdrant RAG | Create a **Docker Space** (Blank template) on [huggingface.co/new-space](https://huggingface.co/new-space) and push or import this repo (uses `Dockerfile`, port `7860`). |
 
 ## Architecture
 

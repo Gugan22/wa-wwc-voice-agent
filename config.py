@@ -43,9 +43,9 @@ class Settings(BaseSettings):
     chunk_size: int = 700
     chunk_overlap: int = 120
 
-    # Web Server
+    # Web Server (respects PORT set automatically by Render / Hugging Face Spaces / Cloud Run)
     web_host: str = "0.0.0.0"
-    web_port: int = 8000
+    web_port: int = int(os.environ.get("PORT", os.environ.get("WEB_PORT", "8000")))
 
 
 settings = Settings()

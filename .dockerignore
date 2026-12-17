@@ -1,0 +1,9 @@
+.git/
+.venv/
+__pycache__/
+*.pyc
+data/qdrant/
+data/docs/
+data/escalations.jsonl
+.firebaserc
+.pytest_cache/

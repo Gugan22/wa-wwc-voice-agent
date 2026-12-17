@@ -116,3 +116,25 @@ If you want to run each step yourself instead of using the helper script:
 | **"Address already in use" on port 8000** | Another copy of the web server is already running. Close the other terminal window or change `WEB_PORT=8001` in `.env`. |
 | **Want to refresh the WA.gov.au documents later** | Re-run `uv run python scrape_docs.py` followed by `uv run python ingest.py`. |
 | **Want to use your own LiveKit account** | Edit `.env` and replace `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET` with credentials from [cloud.livekit.io](https://cloud.livekit.io). |
+
+---
+
+## Optional: Deploy to a Free Public URL (Accessible From Everywhere)
+
+You can publish this app to a free public HTTPS link with **no credit card**:
+
+### Option A — Render (All-in-One Free: Web UI + Voice Worker Together)
+1. Click **[Deploy to Render](https://render.com/deploy?repo=https://github.com/Gugan22/wa-wwc-voice-agent)** and sign in with GitHub.
+2. Render reads `render.yaml` and `Dockerfile` automatically and deploys both the Web UI and LiveKit voice worker together.
+3. Once deployed (~3–5 minutes on first build), open your `https://wa-wwc-voice-agent.onrender.com` URL and click **Start Voice Call**. *(Free Render services sleep after 15 minutes of inactivity and wake automatically in ~30–60 seconds on the next visit.)*
+
+### Option B — Hugging Face Spaces (All-in-One Free with 16 GB RAM)
+1. Go to [huggingface.co/new-space](https://huggingface.co/new-space), pick **Docker** (Blank), and select **CPU Basic (Free — 2 vCPU, 16 GB RAM)**.
+2. Connect or push this GitHub repository to the Space.
+3. The included `Dockerfile` builds automatically on port `7860` and launches both the Web UI and the LiveKit voice worker at `https://<your-username>-<space-name>.hf.space`.
+
+### Option C — Vercel (Instant Free Web UI & Token API)
+1. Click **[Deploy with Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FGugan22%2Fwa-wwc-voice-agent)** and sign in with GitHub.
+2. Vercel deploys the Web UI, LiveKit token generator (`/api/token`), resource catalog, and instant search in ~15 seconds to a public `https://*.vercel.app` URL.
+3. **Important:** Vercel hosts the browser Web UI & token server only — make sure the Python voice worker (`uv run python -m voice_agent.main dev` or `run_demo.sh`) is running somewhere (your laptop, Render, or LiveKit Cloud) so the voice agent joins the LiveKit room when you click **Start Voice Call**.
+

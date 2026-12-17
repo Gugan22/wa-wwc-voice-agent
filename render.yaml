@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: wa-wwc-voice-agent
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: LIVEKIT_URL
+        value: wss://akash-demo-2xdc1i3z.livekit.cloud
+      - key: LIVEKIT_API_KEY
+        value: API9HexZ67Cwtku
+      - key: LIVEKIT_API_SECRET
+        value: eXGGsGtLsqR9erc4vzM0wJl0lTjCilrUttAJ00Pktw7
+      - key: LLM_MODEL
+        value: openai/gpt-4.1-mini
+      - key: STT_MODEL
+        value: deepgram/nova-3
+      - key: STT_LANGUAGE
+        value: en
+      - key: TTS_MODEL
+        value: inworld/inworld-tts-2
+      - key: TTS_VOICE
+        value: Ashley
+      - key: LIVEKIT_IDLE_PROCESSES
+        value: "0"

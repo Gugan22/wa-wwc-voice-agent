@@ -92,10 +92,12 @@ def prewarm(proc: agents.JobProcess) -> None:
         logger.warning("RAG prewarm warning (run `python ingest.py` if not indexed): %s", exc)
 
 
+import os
+
 server = AgentServer(
     setup_fnc=prewarm,
-    num_idle_processes=1,
-    initialize_process_timeout=30.0,
+    num_idle_processes=int(os.environ.get("LIVEKIT_IDLE_PROCESSES", "1")),
+    initialize_process_timeout=45.0,
 )
 
 
